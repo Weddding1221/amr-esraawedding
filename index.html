@@ -1,6 +1,3 @@
-Here's the full code — remember to swap `YOUR_FORM_ID` in the form's `action` attribute with your real Formspree form ID before it'll work.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -285,7 +282,37 @@ Here's the full code — remember to swap `YOUR_FORM_ID` in the form's `action` 
     font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:var(--dune-mid);
   }
 
-  /* Cards grid (RSVP / Travel) */
+  /* Floral mail card */
+  .mail-card{
+    margin-top:50px; display:flex; align-items:center; justify-content:center; gap:8px;
+    text-decoration:none; color:inherit; flex-wrap:wrap;
+    padding: 30px 10px;
+  }
+  .mail-card-flowers{ flex-shrink:0; opacity:.9; }
+  .mail-flowers-left{ transform: translateY(6px); }
+  .mail-flowers-right{ transform: translateY(6px) scaleX(1); }
+  .mail-card-body{
+    background:#fff; border:1px solid var(--line);
+    padding: 38px 46px; display:flex; flex-direction:column; align-items:center; gap:12px;
+    min-width:230px; max-width:320px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .mail-card:hover .mail-card-body{
+    transform: translateY(-4px); box-shadow: 0 16px 34px rgba(58,58,50,.15); border-color: var(--dune-mid);
+  }
+  .mail-icon{ margin-bottom:4px; }
+  .mail-card-body h3{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:17px; color:var(--ink);
+    word-break: break-word; text-align:center;
+  }
+  .mail-card-body p{
+    font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--dune-mid);
+  }
+  @media (max-width:640px){
+    .mail-card-flowers{ display:none; }
+  }
+
+  /* Cards grid (RSVP / Where to Stay / Travel) */
   .card-grid{
     display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:48px;
   }
@@ -294,6 +321,35 @@ Here's the full code — remember to swap `YOUR_FORM_ID` in the form's `action` 
   }
   .info-card h3{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; margin-bottom:12px; color:var(--ink); }
   .info-card p{ font-family:'Cormorant Garamond', serif; font-size:17px; color:#52503f; line-height:1.6; }
+
+  .map-card{
+    max-width:270px; width:100%; text-decoration:none; color:inherit;
+    border:1px solid var(--line); background:#fff; overflow:hidden;
+    display:flex; flex-direction:column;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .map-card:hover{ transform: translateY(-4px); box-shadow: 0 14px 30px rgba(58,58,50,.15); }
+  .map-card-visual{
+    position:relative; height:140px; width:100%; overflow:hidden;
+    background:
+      linear-gradient(120deg, rgba(255,255,255,.5), transparent 60%),
+      var(--dune-light);
+  }
+  .map-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(110,90,62,.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,90,62,.18) 1px, transparent 1px),
+      linear-gradient(rgba(170,146,104,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(170,146,104,.5) 1px, transparent 1px);
+    background-size: 44px 44px, 44px 44px, 11px 11px, 11px 11px;
+  }
+  .map-pin{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-100%);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
+  }
+  .map-card-label{ padding: 22px 24px 26px; text-align:left; }
+  .map-card-label p{ font-family:'Cormorant Garamond', serif; font-size:15px; color:var(--dune-mid); margin-top:6px; }
 
   .rsvp-btn{
     display:inline-block; margin-top:40px;
@@ -567,4 +623,3 @@ Here's the full code — remember to swap `YOUR_FORM_ID` in the form's `action` 
 
 </body>
 </html>
-```
